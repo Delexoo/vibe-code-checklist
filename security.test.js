@@ -138,7 +138,7 @@ check("downloaded report cannot carry markup", function () {
 
 check("pages lock scripts styles and referrals", function () {
   const pages = {
-    "index.html": "script-src 'sha256-",
+    "index.html": "script-src 'none'",
     "check.html": "script-src 'self'",
     "prompt.html": "https://api.github.com",
     "privacy.html": "script-src 'none'",
@@ -157,9 +157,9 @@ check("pages lock scripts styles and referrals", function () {
     assert.strictEqual(html.includes("unsafe-eval"), false, name);
   });
 
-  const indexScript = read("index.html").match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
-  assert.ok(indexScript);
-  assert.ok(read("index.html").includes("sha256-" + sha256(indexScript[1])));
+  const indexStyle = read("index.html").match(/<style>([\s\S]*?)<\/style>/);
+  assert.ok(indexStyle);
+  assert.ok(read("index.html").includes("sha256-" + sha256(indexStyle[1])));
 
   const sampleStyle = read("sample-report.html").match(/<style>([\s\S]*?)<\/style>/);
   assert.ok(sampleStyle);

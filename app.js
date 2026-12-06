@@ -508,7 +508,6 @@
 
   async function onCopy() {
     var button = document.getElementById("copy");
-    var label = button.querySelector(".dt-btn-morph-label");
     var text = promptText();
     button.setAttribute("aria-busy", "true");
     button.classList.add("is-loading");
@@ -525,13 +524,12 @@
       selection.removeAllRanges();
       selection.addRange(range);
       button.classList.remove("is-loading");
-      if (label) label.textContent = "Selected — press Ctrl+C";
+      button.setAttribute("aria-label", "Selected — press Ctrl+C");
     }
     button.removeAttribute("aria-busy");
     window.setTimeout(function () {
       button.classList.remove("is-done");
-      button.removeAttribute("aria-label");
-      if (label) label.textContent = "Copy prompt";
+      button.setAttribute("aria-label", "Copy prompt");
     }, 2000);
   }
 
@@ -718,9 +716,21 @@
     });
   }
 
+  function initSeeMore() {
+    var button = document.getElementById("see-more");
+    var audit = document.getElementById("audit");
+    if (!button || !audit) return;
+    button.addEventListener("click", function () {
+      var open = audit.classList.toggle("is-open");
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+      button.textContent = open ? "See less" : "See more...";
+    });
+  }
+
   function init() {
     var copy = document.getElementById("copy");
     if (copy) copy.addEventListener("click", onCopy);
+    initSeeMore();
     showUpdated();
     if (!document.getElementById("list")) return;
     fetch("checklist.json", { credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer" })

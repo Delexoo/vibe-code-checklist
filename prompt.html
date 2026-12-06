@@ -12,7 +12,7 @@
   <meta property="og:description" content="Copy one prompt into Claude, Claude Code, Cursor, or any coding agent that has your app open. It writes vibe-audit.html and leaves the app alone.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://delexoo.github.io/vibe-code-checklist/prompt.html">
-  <meta name="theme-color" content="#f5f5f7">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -20,32 +20,25 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="dt-page">
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap">
-      <div class="lx-row site-nav">
-        <a class="word" href="index.html">Vibe Code Checklist</a>
-        <nav aria-label="Pages">
-          <a href="index.html">Home</a>
-          <a href="check.html">Check by hand</a>
-          <a href="prompt.html" aria-current="page">Paste the prompt</a>
-        </nav>
-      </div>
-    </div>
-  </header>
-  <main id="main" class="page">
+  <main id="main" class="page center">
     <div class="wrap">
       <h1>Paste the prompt</h1>
       <p class="lede">Open your app in Claude, Claude Code, Cursor, or any other coding agent. Copy the prompt below. Paste it into the chat that can read that project.</p>
-      <section class="audit" id="audit" aria-labelledby="audit-title">
-        <div class="audit-head">
-          <h2 id="audit-title">The prompt</h2>
-          <button type="button" class="dt-btn dt-btn-primary dt-btn-morph" id="copy" aria-live="polite">
-            <span class="dt-btn-morph-label">Copy prompt</span>
-            <span class="dt-btn-morph-spin" aria-hidden="true"><span class="dt-spinner"></span></span>
-            <span class="dt-btn-morph-done" aria-hidden="true">Copied</span>
-          </button>
-        </div>
+      <section class="audit" id="audit" aria-label="The prompt">
+        <button type="button" class="dt-btn dt-btn-secondary dt-btn-morph copy-icon" id="copy" aria-label="Copy prompt" aria-live="polite">
+          <span class="dt-btn-morph-label">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+              <path d="M5 15V5a2 2 0 0 1 2-2h10"></path>
+            </svg>
+          </span>
+          <span class="dt-btn-morph-spin" aria-hidden="true"><span class="dt-spinner"></span></span>
+          <span class="dt-btn-morph-done" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12.5 9.5 17 19 7"></path>
+            </svg>
+          </span>
+        </button>
         <pre id="prompt-text">Audit the project that is open right now against the Vibe Code Checklist.
 
 You can be any coding agent. Use ordinary file reads and, if you have them, a web fetch. Do not install packages, plugins, or skills. Do not change application code.
@@ -63,10 +56,12 @@ Follow PROMPT.md exactly. Inspect this project, not the checklist repository. If
 Write one self-contained HTML file named vibe-audit.html at the root of this project. If you cannot write a file, put that same HTML in your reply and say to save it as vibe-audit.html.
 
 After the file exists, open it in the default browser if this machine has a desktop. If you cannot, say the full path and that the file is ready. Then reply with what the app is, the overall result, and the required items still open.</pre>
+        <button type="button" class="see-more" id="see-more" aria-expanded="false" aria-controls="prompt-text">See more...</button>
       </section>
       <p class="updated" id="updated" hidden>Last updated: <time id="updated-time"></time></p>
-      <section class="checks" aria-labelledby="checks-title">
-        <h2 id="checks-title">What it checks</h2>
+      <details class="checks">
+        <summary id="checks-title">What it checks</summary>
+        <div class="checks-panel">
         <p>A check the product does not need is set aside. These are the kinds the agent looks for.</p>
         <ol>
           <li class="lx-row">
@@ -168,21 +163,10 @@ After the file exists, open it in the default browser if this machine has a desk
             </div>
           </li>
         </ol>
-      </section>
+        </div>
+      </details>
     </div>
   </main>
-  <footer class="site-footer">
-    <div class="wrap">
-      <div class="lx-row site-foot">
-        <p>A shipping guide. Not a legal opinion or a security guarantee.</p>
-        <nav aria-label="Site">
-          <a href="index.html">Home</a>
-          <a href="privacy.html">Privacy policy</a>
-          <a href="terms.html">Terms of service</a>
-        </nav>
-      </div>
-    </div>
-  </footer>
   <script src="app.js"></script>
 </body>
 </html>
