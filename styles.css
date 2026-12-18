@@ -808,6 +808,8 @@ details summary {
   main,
   .site-foot { padding-left: 2rem; padding-right: 2rem; }
 
+  main:not(.hero) { padding-left: clamp(3rem, 16vw, 14rem); }
+
   .site-nav,
   .header-github,
   .header-actions { display: flex; }
