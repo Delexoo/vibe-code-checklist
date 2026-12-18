@@ -157,9 +157,9 @@ check("pages lock scripts styles and referrals", function () {
     assert.strictEqual(html.includes("unsafe-eval"), false, name);
   });
 
-  const indexStyle = read("index.html").match(/<style>([\s\S]*?)<\/style>/);
-  assert.ok(indexStyle);
-  assert.ok(read("index.html").includes("sha256-" + sha256(indexStyle[1])));
+  assert.ok(read("index.html").includes("style-src 'self'"));
+  assert.ok(read("index.html").includes('href="styles.css"'));
+  assert.strictEqual(read("index.html").includes("<style>"), false);
 
   const sampleStyle = read("sample-report.html").match(/<style>([\s\S]*?)<\/style>/);
   assert.ok(sampleStyle);

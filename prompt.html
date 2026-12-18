@@ -19,26 +19,44 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="dt-page">
-  <main id="main" class="page center">
-    <div class="wrap">
-      <h1>Paste the prompt</h1>
-      <p class="lede">Open your app in Claude, Claude Code, Cursor, or any other coding agent. Copy the prompt below. Paste it into the chat that can read that project.</p>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="favicon.svg" width="28" height="28" alt="">
+      Vibe Code Checklist
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="prompt.html" aria-current="page">Paste the prompt</a>
+      <a href="check.html">Check by hand</a>
+    </nav>
+    <div class="header-spacer"></div>
+    <a class="header-github" href="https://github.com/Delexoo/vibe-code-checklist" rel="noreferrer">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"></path></svg>
+      GitHub
+    </a>
+    <div class="menu">
+      <input type="checkbox" id="menu" class="sr-only" aria-label="Menu">
+      <label for="menu" class="menu-open" aria-label="Open menu">
+        <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path></svg>
+      </label>
+      <label for="menu" class="menu-close" aria-label="Close menu">
+        <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+      </label>
+      <div class="menu-panel">
+        <nav aria-label="Mobile">
+          <a href="prompt.html" aria-current="page">Paste the prompt</a>
+          <a href="check.html">Check by hand</a>
+          <a href="https://github.com/Delexoo/vibe-code-checklist" rel="noreferrer">GitHub</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <h1>Paste the prompt</h1>
+    <p class="lede">Open your app in Claude, Claude Code, Cursor, or any other coding agent. Copy the prompt below. Paste it into the chat that can read that project.</p>
+    <div class="stack">
       <section class="audit" id="audit" aria-label="The prompt">
-        <button type="button" class="dt-btn dt-btn-secondary dt-btn-morph copy-icon" id="copy" aria-label="Copy prompt" aria-live="polite">
-          <span class="dt-btn-morph-label">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="9" y="9" width="11" height="11" rx="2"></rect>
-              <path d="M5 15V5a2 2 0 0 1 2-2h10"></path>
-            </svg>
-          </span>
-          <span class="dt-btn-morph-spin" aria-hidden="true"><span class="dt-spinner"></span></span>
-          <span class="dt-btn-morph-done" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12.5 9.5 17 19 7"></path>
-            </svg>
-          </span>
-        </button>
         <pre id="prompt-text">Audit the project that is open right now against the Vibe Code Checklist.
 
 You can be any coding agent. Use ordinary file reads and, if you have them, a web fetch. Do not install packages, plugins, or skills. Do not change application code.
@@ -56,11 +74,34 @@ Follow PROMPT.md exactly. Inspect this project, not the checklist repository. If
 Write one self-contained HTML file named vibe-audit.html at the root of this project. If you cannot write a file, put that same HTML in your reply and say to save it as vibe-audit.html.
 
 After the file exists, open it in the default browser if this machine has a desktop. If you cannot, say the full path and that the file is ready. Then reply with what the app is, the overall result, and the required items still open.</pre>
-        <button type="button" class="see-more" id="see-more" aria-expanded="false" aria-controls="prompt-text">See more...</button>
+        <button type="button" class="dt-btn copy-icon see-more" id="see-more" aria-expanded="false" aria-controls="prompt-text" aria-label="Show full prompt">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
+          </svg>
+        </button>
+        <button type="button" class="dt-btn dt-btn-morph copy-icon" id="copy" aria-label="Copy prompt" aria-live="polite">
+          <span class="dt-btn-morph-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16.5 8.25V6a2.25 2.25 0 00-2.25-2.25H6A2.25 2.25 0 003.75 6v8.25A2.25 2.25 0 006 16.5h2.25m8.25-8.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-7.5A2.25 2.25 0 018.25 18v-1.5m8.25-8.25h-6a2.25 2.25 0 00-2.25 2.25v6"></path>
+            </svg>
+          </span>
+          <span class="dt-btn-morph-spin" aria-hidden="true"><span class="dt-spinner"></span></span>
+          <span class="dt-btn-morph-done" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4.5 12.75l6 6 9-13.5" pathLength="1"></path>
+            </svg>
+          </span>
+        </button>
       </section>
-      <p class="updated" id="updated" hidden>Last updated: <time id="updated-time"></time></p>
-      <details class="checks">
-        <summary id="checks-title">What it checks</summary>
+      <div class="meta-row">
+        <p class="updated" id="updated" hidden>Last updated: <time id="updated-time"></time></p>
+        <button type="button" class="dt-btn copy-icon checks-toggle" id="checks-toggle" aria-expanded="true" aria-controls="checks-panel" aria-label="What it checks" title="What it checks">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.008v.008H3.75V6.75zm0 5.25h.008v.008H3.75V12zm0 5.25h.008v.008H3.75v-.008z"></path>
+          </svg>
+        </button>
+      </div>
+      <section class="checks" id="checks-panel" aria-label="What it checks">
         <div class="checks-panel">
         <p>A check the product does not need is set aside. These are the kinds the agent looks for.</p>
         <ol>
@@ -68,105 +109,117 @@ After the file exists, open it in the default browser if this machine has a desk
             <span class="idx"></span>
             <div>
             <h3>Pages and flows</h3>
-            <p>A missing page, an empty screen, a loading state, an error, and a confirmation after a form or a payment. The price is shown before anyone is charged.            </p>
+            <p>A missing page, an empty screen, a loading state, an error, and a confirmation after a form or a payment. The price is shown before anyone is charged.</p>
             </div>
           </li>
           <li class="lx-row">
             <span class="idx"></span>
             <div>
             <h3>Search</h3>
-            <p>Each public page has its own title and description, one clear heading, alt text, a canonical address, social cards, a sitemap, and robots.txt. Articles show a date.            </p>
+            <p>Each public page has its own title and description, one clear heading, alt text, a canonical address, social cards, a sitemap, and robots.txt. Articles show a date.</p>
             </div>
           </li>
           <li class="lx-row">
             <span class="idx"></span>
             <div>
             <h3>Assistants</h3>
-            <p>A short account of who this is, what it does, and who it is for, with facts that are safe to quote and structured data for the main thing the site is about.            </p>
+            <p>A short account of who this is, what it does, and who it is for, with facts that are safe to quote and structured data for the main thing the site is about.</p>
             </div>
           </li>
           <li class="lx-row">
             <span class="idx"></span>
             <div>
             <h3>Answers</h3>
-            <p>The first screen answers what this is. The name and the facts stay the same from page to page. Question-style headings are there when the page is answering something.            </p>
+            <p>The first screen answers what this is. The name and the facts stay the same from page to page. Question-style headings are there when the page is answering something.</p>
             </div>
           </li>
           <li class="lx-row">
             <span class="idx"></span>
             <div>
             <h3>Legal and consent</h3>
-            <p>Privacy, terms, a cookie choice, a way to reach a person, licensed images and fonts, real reviews, a refund rule if you charge, and a way to report posts or uploads.            </p>
+            <p>Privacy, terms, a cookie choice, a way to reach a person, licensed images and fonts, real reviews, a refund rule if you charge, and a way to report posts or uploads.</p>
             </div>
           </li>
           <li class="lx-row">
             <span class="idx"></span>
             <div>
             <h3>Identity</h3>
-            <p>A favicon, a theme color, a phone layout, readable contrast, a visible keyboard focus, and reduced motion when someone asks for it.            </p>
+            <p>A favicon, a theme color, a phone layout, readable contrast, a visible keyboard focus, and reduced motion when someone asks for it.</p>
             </div>
           </li>
           <li class="lx-row">
             <span class="idx"></span>
             <div>
             <h3>Looks designed</h3>
-            <p>Neutral surfaces, one set of icons, spacing on one scale, and plain copy. The first view looks like this product, not a generic template.            </p>
+            <p>Neutral surfaces, one set of icons, spacing on one scale, and plain copy. The first view looks like this product, not a generic template.</p>
             </div>
           </li>
           <li class="lx-row">
             <span class="idx"></span>
             <div>
             <h3>Interface details</h3>
-            <p>Loading that matches the layout, tap targets larger than the icon, safe areas, stable numbers, and, in an app used every day, undo, shortcuts, and a command menu.            </p>
+            <p>Loading that matches the layout, tap targets larger than the icon, safe areas, stable numbers, and, in an app used every day, undo, shortcuts, and a command menu.</p>
             </div>
           </li>
           <li class="lx-row">
             <span class="idx"></span>
             <div>
             <h3>Accessibility</h3>
-            <p>A language, a skip link, keyboard access, links that say where they go, and a meaning that is not carried by color alone.            </p>
+            <p>A language, a skip link, keyboard access, links that say where they go, and a meaning that is not carried by color alone.</p>
             </div>
           </li>
           <li class="lx-row">
             <span class="idx"></span>
             <div>
             <h3>Performance</h3>
-            <p>Compressed images that reserve their space, a first page that is not a huge script, and text that stays visible while a font loads.            </p>
+            <p>Compressed images that reserve their space, a first page that is not a huge script, and text that stays visible while a font loads.</p>
             </div>
           </li>
           <li class="lx-row">
             <span class="idx"></span>
             <div>
             <h3>Security</h3>
-            <p>No secrets in the repo, HTTPS, private routes, escaped visitor text, hashed passwords, a price the server looks up, and limits on sign-in, uploads, and paid calls.            </p>
+            <p>No secrets in the repo, HTTPS, private routes, escaped visitor text, hashed passwords, a price the server looks up, and limits on sign-in, uploads, and paid calls.</p>
             </div>
           </li>
           <li class="lx-row">
             <span class="idx"></span>
             <div>
             <h3>Forms</h3>
-            <p>Every field has a label. An error sits with the field that failed. A slow submit cannot be sent twice. A success is confirmed in words.            </p>
+            <p>Every field has a label. An error sits with the field that failed. A slow submit cannot be sent twice. A success is confirmed in words.</p>
             </div>
           </li>
           <li class="lx-row">
             <span class="idx"></span>
             <div>
             <h3>Accounts</h3>
-            <p>Settings, a way to sign out, an age check, a verified email, a reset link that expires, a minimum password length, and a way to delete personal data.            </p>
+            <p>Settings, a way to sign out, an age check, a verified email, a reset link that expires, a minimum password length, and a way to delete personal data.</p>
             </div>
           </li>
           <li class="lx-row">
             <span class="idx"></span>
             <div>
             <h3>Project hygiene</h3>
-            <p>A README that says how to run the app, a test for a behavior that matters, packages on a supported version, and backups if there is a database.            </p>
+            <p>A README that says how to run the app, a test for a behavior that matters, packages on a supported version, and backups if there is a database.</p>
             </div>
           </li>
         </ol>
         </div>
-      </details>
+      </section>
     </div>
   </main>
+  <footer class="site-footer">
+    <div class="site-foot">
+      <p>© 2026 Delexoo. Vibe Code Checklist.</p>
+      <nav aria-label="Footer">
+        <a href="sample-report.html">Sample report</a>
+        <a href="https://github.com/Delexoo/vibe-code-checklist" rel="noreferrer">GitHub</a>
+        <a href="https://github.com/Delexoo/vibe-code-checklist/issues" rel="noreferrer">Contact</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </footer>
   <script src="app.js"></script>
 </body>
 </html>

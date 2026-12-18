@@ -651,18 +651,18 @@
   function relativeUpdated(date) {
     var seconds = Math.max(0, (Date.now() - date.getTime()) / 1000);
     var steps = [
-      [31557600, "Year"],
-      [2592000, "Month"],
-      [604800, "Week"],
-      [86400, "Day"],
-      [3600, "Hour"],
-      [60, "Minute"]
+      [31557600, "year"],
+      [2592000, "month"],
+      [604800, "week"],
+      [86400, "day"],
+      [3600, "hour"],
+      [60, "minute"]
     ];
     for (var i = 0; i < steps.length; i++) {
       var count = Math.floor(seconds / steps[i][0]);
-      if (count >= 1) return count + " " + steps[i][1] + "(s) ago";
+      if (count >= 1) return count + " " + steps[i][1] + (count === 1 ? "" : "s") + " ago";
     }
-    return "1 Minute(s) ago";
+    return "1 minute ago";
   }
 
   function readCommitCache() {
@@ -719,11 +719,62 @@
   function initSeeMore() {
     var button = document.getElementById("see-more");
     var audit = document.getElementById("audit");
-    if (!button || !audit) return;
+    var text = document.getElementById("prompt-text");
+    if (!button || !audit || !text) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var running = null;
     button.addEventListener("click", function () {
-      var open = audit.classList.toggle("is-open");
-      button.setAttribute("aria-expanded", open ? "true" : "false");
-      button.textContent = open ? "See less" : "See more...";
+      var opening = button.getAttribute("aria-expanded") !== "true";
+      var from = text.getBoundingClientRect().height;
+      if (running) running.cancel();
+      if (opening) audit.classList.add("is-open");
+      button.setAttribute("aria-expanded", opening ? "true" : "false");
+      button.setAttribute("aria-label", opening ? "Hide full prompt" : "Show full prompt");
+      if (reduce || !text.animate) {
+        if (!opening) audit.classList.remove("is-open");
+        return;
+      }
+      var to = opening ? text.scrollHeight : 22;
+      text.style.overflow = "hidden";
+      running = text.animate(
+        [{ height: from + "px" }, { height: to + "px" }],
+        { duration: 550, easing: "cubic-bezier(0.65, 0, 0.35, 1)" }
+      );
+      running.onfinish = function () {
+        if (!opening) audit.classList.remove("is-open");
+        text.style.overflow = "";
+        running = null;
+      };
+    });
+  }
+
+  function initChecksToggle() {
+    var button = document.getElementById("checks-toggle");
+    var panel = document.getElementById("checks-panel");
+    if (!button || !panel) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var running = null;
+    panel.hidden = true;
+    button.setAttribute("aria-expanded", "false");
+    button.addEventListener("click", function () {
+      var opening = button.getAttribute("aria-expanded") !== "true";
+      var from = panel.hidden ? 0 : panel.getBoundingClientRect().height;
+      if (running) running.cancel();
+      panel.hidden = false;
+      button.setAttribute("aria-expanded", opening ? "true" : "false");
+      if (reduce || !panel.animate) {
+        panel.hidden = !opening;
+        return;
+      }
+      var to = opening ? panel.scrollHeight : 0;
+      running = panel.animate(
+        [{ height: from + "px", opacity: opening ? 0 : 1 }, { height: to + "px", opacity: opening ? 1 : 0 }],
+        { duration: 550, easing: "cubic-bezier(0.65, 0, 0.35, 1)" }
+      );
+      running.onfinish = function () {
+        if (!opening) panel.hidden = true;
+        running = null;
+      };
     });
   }
 
@@ -731,6 +782,7 @@
     var copy = document.getElementById("copy");
     if (copy) copy.addEventListener("click", onCopy);
     initSeeMore();
+    initChecksToggle();
     showUpdated();
     if (!document.getElementById("list")) return;
     fetch("checklist.json", { credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer" })
